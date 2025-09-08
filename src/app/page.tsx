@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { Apple, Carrot, Milk, Wheat, Package, ShoppingBasket, Printer } from 'lucide-react';
+import { Apple, Carrot, Milk, Wheat, Package, ShoppingBasket, Download } from 'lucide-react';
 
 import { Header } from '@/components/pantrypal/Header';
 import { AddItemForm } from '@/components/pantrypal/AddItemForm';
@@ -71,24 +71,28 @@ export default function Home() {
     }));
   };
   
-  const handlePrint = () => {
-    const printableContent = document.querySelector('.printable-content');
-    if (!printableContent) return;
+  const handleDownload = () => {
+    let textContent = "My Grocery List\n\n";
 
-    const elementsToHide = document.querySelectorAll('body > :not(.printable-content)');
-    elementsToHide.forEach(el => (el as HTMLElement).style.display = 'none');
-    
-    // Temporarily set the parent of printable-content to be the body for printing
-    const originalParent = printableContent.parentElement;
-    document.body.appendChild(printableContent);
+    Object.entries(items).forEach(([category, categoryItems]) => {
+      if (categoryItems.length > 0) {
+        textContent += `--- ${category} ---\n`;
+        categoryItems.forEach(item => {
+          textContent += `- ${item.name}\n`;
+        });
+        textContent += "\n";
+      }
+    });
 
-    window.print();
-
-    // Restore the original structure
-    if (originalParent) {
-      originalParent.appendChild(printableContent);
-    }
-    elementsToHide.forEach(el => (el as HTMLElement).style.display = '');
+    const blob = new Blob([textContent], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'grocery-list.txt';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   };
 
   const hasItems = useMemo(() => Object.values(items).some(category => category.length > 0), [items]);
@@ -102,9 +106,9 @@ export default function Home() {
           <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 non-printable">
             <AddItemForm onAddItem={handleAddItem} />
             {hasItems && (
-              <Button onClick={handlePrint} variant="outline" className="print-button">
-                <Printer className="mr-2 h-4 w-4" />
-                Print List
+              <Button onClick={handleDownload} variant="outline">
+                <Download className="mr-2 h-4 w-4" />
+                Download List
               </Button>
             )}
           </div>

@@ -86,25 +86,3 @@ body {
     @apply bg-background text-foreground;
   }
 }
-
-@media print {
-  body {
-    background-color: white !important;
-  }
-  .non-printable {
-    display: none !important;
-  }
-  .printable-content {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-  .card {
-    border: 1px solid #ccc !important;
-    box-shadow: none !important;
-    page-break-inside: avoid;
-  }
-}
