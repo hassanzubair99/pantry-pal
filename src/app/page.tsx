@@ -5,7 +5,6 @@ import { Apple, Carrot, Milk, Wheat, Package, ShoppingBasket } from 'lucide-reac
 
 import { Header } from '@/components/pantrypal/Header';
 import { AddItemForm } from '@/components/pantrypal/AddItemForm';
-import { RecipeSuggestions } from '@/components/pantrypal/RecipeSuggestions';
 import { CategoryCard } from '@/components/pantrypal/CategoryCard';
 import { Separator } from '@/components/ui/separator';
 
@@ -71,8 +70,7 @@ export default function Home() {
     }));
   };
 
-  const allItems = useMemo(() => Object.values(items).flat(), [items]);
-  const hasItems = allItems.length > 0;
+  const hasItems = useMemo(() => Object.values(items).some(category => category.length > 0), [items]);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -81,7 +79,6 @@ export default function Home() {
 
         <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <AddItemForm onAddItem={handleAddItem} />
-          <RecipeSuggestions allItems={allItems} />
         </div>
         
         <Separator className="mb-8" />
