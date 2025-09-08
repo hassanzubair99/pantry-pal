@@ -86,3 +86,38 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  .container, .container * {
+    visibility: visible;
+  }
+  .container {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .print-button {
+    display: none;
+  }
+  header, form, .separator {
+    display: none;
+  }
+   .mb-8.flex.flex-col.sm\:flex-row.sm\:items-center.sm\:justify-between.gap-4 {
+    display: none;
+  }
+  .text-center.py-16.border-2.border-dashed.rounded-lg {
+    display: none;
+  }
+  .grid {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+  .card {
+    page-break-inside: avoid;
+  }
+  header, .mb-8, .print-button {
+    display: none;
+  }
+}

@@ -1,12 +1,13 @@
 'use client';
 
 import { useState, useMemo } from 'react';
-import { Apple, Carrot, Milk, Wheat, Package, ShoppingBasket } from 'lucide-react';
+import { Apple, Carrot, Milk, Wheat, Package, ShoppingBasket, Printer } from 'lucide-react';
 
 import { Header } from '@/components/pantrypal/Header';
 import { AddItemForm } from '@/components/pantrypal/AddItemForm';
 import { CategoryCard } from '@/components/pantrypal/CategoryCard';
 import { Separator } from '@/components/ui/separator';
+import { Button } from '@/components/ui/button';
 
 export type Item = { id: string; name: string };
 export type Categories = { [key: string]: Item[] };
@@ -69,6 +70,10 @@ export default function Home() {
       [category]: prevItems[category].filter((item) => item.id !== itemId),
     }));
   };
+  
+  const handlePrint = () => {
+    window.print();
+  };
 
   const hasItems = useMemo(() => Object.values(items).some(category => category.length > 0), [items]);
 
@@ -79,6 +84,12 @@ export default function Home() {
 
         <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <AddItemForm onAddItem={handleAddItem} />
+          {hasItems && (
+            <Button onClick={handlePrint} variant="outline" className="print-button">
+              <Printer className="mr-2 h-4 w-4" />
+              Print List
+            </Button>
+          )}
         </div>
         
         <Separator className="mb-8" />
