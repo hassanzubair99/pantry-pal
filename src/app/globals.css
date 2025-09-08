@@ -88,24 +88,23 @@ body {
 }
 
 @media print {
-  body * {
-    visibility: hidden;
+  body > div:not(.printable-content) {
+    display: none;
   }
-  .container, .container * {
-    visibility: visible;
-  }
-  .container {
+  .printable-content {
+    display: block;
     position: absolute;
     left: 0;
     top: 0;
+    width: 100%;
   }
-  .print-button {
+  .print-button,
+  header,
+  form,
+  .separator {
     display: none;
   }
-  header, form, .separator {
-    display: none;
-  }
-   .mb-8.flex.flex-col.sm\:flex-row.sm\:items-center.sm\:justify-between.gap-4 {
+  .mb-8.flex.flex-col.sm\:flex-row.sm\:items-center.sm\:justify-between.gap-4 {
     display: none;
   }
   .text-center.py-16.border-2.border-dashed.rounded-lg {
@@ -116,8 +115,7 @@ body {
   }
   .card {
     page-break-inside: avoid;
-  }
-  header, .mb-8, .print-button {
-    display: none;
+    border: none;
+    box-shadow: none;
   }
 }
