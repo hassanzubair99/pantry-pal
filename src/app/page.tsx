@@ -78,8 +78,8 @@ export default function Home() {
   const hasItems = useMemo(() => Object.values(items).some(category => category.length > 0), [items]);
 
   return (
-    <div className="min-h-screen bg-background text-foreground printable-content">
-      <div className="container mx-auto max-w-7xl p-4 md:p-8">
+    <div className="min-h-screen bg-background text-foreground">
+      <div className="container mx-auto max-w-7xl p-4 md:p-8 printable-content">
         <Header />
 
         <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">

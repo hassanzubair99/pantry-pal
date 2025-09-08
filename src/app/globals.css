@@ -88,34 +88,27 @@ body {
 }
 
 @media print {
-  body > div:not(.printable-content) {
-    display: none;
+  body * {
+    visibility: hidden;
+  }
+  .printable-content, .printable-content * {
+    visibility: visible;
   }
   .printable-content {
-    display: block;
     position: absolute;
     left: 0;
     top: 0;
     width: 100%;
   }
-  .print-button,
-  header,
-  form,
-  .separator {
+  .print-button {
     display: none;
-  }
-  .mb-8.flex.flex-col.sm\:flex-row.sm\:items-center.sm\:justify-between.gap-4 {
-    display: none;
-  }
-  .text-center.py-16.border-2.border-dashed.rounded-lg {
-    display: none;
-  }
-  .grid {
-    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
   }
   .card {
-    page-break-inside: avoid;
     border: none;
     box-shadow: none;
+    page-break-inside: avoid;
+  }
+  header, form, .separator {
+    display: none;
   }
 }
