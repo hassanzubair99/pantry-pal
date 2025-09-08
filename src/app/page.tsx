@@ -72,54 +72,72 @@ export default function Home() {
   };
   
   const handlePrint = () => {
+    const printableContent = document.querySelector('.printable-content');
+    if (!printableContent) return;
+
+    const elementsToHide = document.querySelectorAll('body > :not(.printable-content)');
+    elementsToHide.forEach(el => (el as HTMLElement).style.display = 'none');
+    
+    // Temporarily set the parent of printable-content to be the body for printing
+    const originalParent = printableContent.parentElement;
+    document.body.appendChild(printableContent);
+
     window.print();
+
+    // Restore the original structure
+    if (originalParent) {
+      originalParent.appendChild(printableContent);
+    }
+    elementsToHide.forEach(el => (el as HTMLElement).style.display = '');
   };
 
   const hasItems = useMemo(() => Object.values(items).some(category => category.length > 0), [items]);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <div className="container mx-auto max-w-7xl p-4 md:p-8 printable-content">
-        <Header />
+      <div className="container mx-auto max-w-7xl p-4 md:p-8">
+        <div className="printable-content">
+          <Header />
 
-        <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <AddItemForm onAddItem={handleAddItem} />
-          {hasItems && (
-            <Button onClick={handlePrint} variant="outline" className="print-button">
-              <Printer className="mr-2 h-4 w-4" />
-              Print List
-            </Button>
+          <div className="mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 non-printable">
+            <AddItemForm onAddItem={handleAddItem} />
+            {hasItems && (
+              <Button onClick={handlePrint} variant="outline" className="print-button">
+                <Printer className="mr-2 h-4 w-4" />
+                Print List
+              </Button>
+            )}
+          </div>
+          
+          <Separator className="mb-8 non-printable" />
+
+          {hasItems ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+              {Object.entries(CATEGORIES_CONFIG).map(([categoryName, { icon }]) => {
+                if (items[categoryName].length > 0) {
+                  return (
+                    <CategoryCard
+                      key={categoryName}
+                      categoryName={categoryName}
+                      items={items[categoryName]}
+                      icon={icon}
+                      onRemoveItem={handleRemoveItem}
+                    />
+                  );
+                }
+                return null;
+              })}
+            </div>
+          ) : (
+            <div className="text-center py-16 border-2 border-dashed rounded-lg non-printable">
+              <ShoppingBasket className="mx-auto h-12 w-12 text-muted-foreground" />
+              <h3 className="mt-4 text-lg font-medium">Your grocery list is empty</h3>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Add items using the form above to get started.
+              </p>
+            </div>
           )}
         </div>
-        
-        <Separator className="mb-8" />
-
-        {hasItems ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-            {Object.entries(CATEGORIES_CONFIG).map(([categoryName, { icon }]) => {
-              if (items[categoryName].length > 0) {
-                return (
-                  <CategoryCard
-                    key={categoryName}
-                    categoryName={categoryName}
-                    items={items[categoryName]}
-                    icon={icon}
-                    onRemoveItem={handleRemoveItem}
-                  />
-                );
-              }
-              return null;
-            })}
-          </div>
-        ) : (
-          <div className="text-center py-16 border-2 border-dashed rounded-lg">
-            <ShoppingBasket className="mx-auto h-12 w-12 text-muted-foreground" />
-            <h3 className="mt-4 text-lg font-medium">Your grocery list is empty</h3>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Add items using the form above to get started.
-            </p>
-          </div>
-        )}
       </div>
     </div>
   );

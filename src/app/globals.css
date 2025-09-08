@@ -88,27 +88,23 @@ body {
 }
 
 @media print {
-  body * {
-    visibility: hidden;
+  body {
+    background-color: white !important;
   }
-  .printable-content, .printable-content * {
-    visibility: visible;
+  .non-printable {
+    display: none !important;
   }
   .printable-content {
     position: absolute;
     left: 0;
     top: 0;
     width: 100%;
-  }
-  .print-button {
-    display: none;
+    padding: 0 !important;
+    margin: 0 !important;
   }
   .card {
-    border: none;
-    box-shadow: none;
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
     page-break-inside: avoid;
-  }
-  header, form, .separator {
-    display: none;
   }
 }
